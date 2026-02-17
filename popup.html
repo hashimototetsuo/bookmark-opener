@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Batch Opener</title>
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="batch">📑 一括オープン</button>
+      <button class="tab-btn" data-tab="share">𝕏 シェア</button>
+    </nav>
+
+    <!-- ===== Tab 1: Batch Open ===== -->
+    <div id="tab-batch" class="tab-content active">
+      <div id="no-token" class="notice" style="display:none;">
+        <p>Raindrop.io のトークンが未設定です。</p>
+        <a href="#" class="goto-settings">⚙️ 設定を開く</a>
+      </div>
+
+      <div id="batch-ui">
+        <section class="period-section">
+          <label class="section-label">期間</label>
+          <div class="period-buttons">
+            <button class="period-btn active" data-days="1">1日</button>
+            <button class="period-btn" data-days="3">3日</button>
+            <button class="period-btn" data-days="7">1週間</button>
+          </div>
+        </section>
+
+        <section class="filter-section">
+          <label class="section-label">コレクション</label>
+          <select id="collection-select" class="select-input">
+            <option value="0">すべて</option>
+          </select>
+        </section>
+
+        <button id="open-btn" class="primary-btn">
+          <span class="btn-text">記事を開く</span>
+          <span class="btn-loading" style="display:none;"><span class="spinner"></span> 取得中...</span>
+        </button>
+
+        <div id="batch-result" class="result-area" style="display:none;">
+          <div id="batch-message" class="result-message"></div>
+          <div id="article-list" class="article-list"></div>
+        </div>
+
+        <div id="warning-area" class="warning-area" style="display:none;">
+          <p>⚠️ <span id="warning-count"></span>件の記事があります。すべて開きますか？</p>
+          <div class="warning-actions">
+            <button id="confirm-open" class="btn-confirm">すべて開く</button>
+            <button id="cancel-open" class="btn-cancel">キャンセル</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Tab 2: X Share ===== -->
+    <div id="tab-share" class="tab-content">
+      <div class="share-section">
+        <div class="current-page">
+          <label class="section-label">シェアするページ</label>
+          <div id="page-info" class="page-info">
+            <span id="page-title" class="page-title">読み込み中...</span>
+            <span id="page-url" class="page-url"></span>
+          </div>
+        </div>
+
+        <div class="comment-section">
+          <label class="section-label">コメント</label>
+          <textarea id="share-comment" class="comment-input" placeholder="この記事についてのコメントを書く..." rows="3"></textarea>
+          <div class="comment-actions">
+            <button id="ai-comment-btn" class="ai-btn">
+              <span class="ai-btn-text">✨ AIコメント生成</span>
+              <span class="ai-btn-loading" style="display:none;"><span class="spinner-sm"></span></span>
+            </button>
+            <span id="ai-status" class="ai-status"></span>
+          </div>
+        </div>
+
+        <button id="share-btn" class="share-btn">𝕏 にポストする</button>
+      </div>
+    </div>
+
+    <footer>
+      <a href="#" class="goto-settings">⚙️ 設定</a>
+    </footer>
+  </div>
+
+  <script src="js/popup.js"></script>
+</body>
+</html>
